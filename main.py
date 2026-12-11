@@ -54,14 +54,14 @@ def clickJoinFromBrowser(driver):
         join_from_browser_link = driver.find_element(By.LINK_TEXT, "Join from Your Browser")
         join_from_browser_link.click()
     except Exception as e:
-        print("Error handling Zoom prompt:", str(e))
+        print("Error handling myapp prompt:", str(e))
 
 
 # * Function if user selected ID and Password method
 def idPass(id=None, password=None):
     # ? If ID is not provided
     if id == None:
-        id = text("Enter Zoom Meeting ID:", style=minimalStyle).ask().replace(' ', '')
+        id = text("Enter myapp Meeting ID:", style=minimalStyle).ask().replace(' ', '')
 
     else:
         # ? If ID is provided
@@ -69,7 +69,7 @@ def idPass(id=None, password=None):
 
     # ? If password is not provided
     if password == None:
-        password = text("Enter Zoom Meeting Password:", style=minimalStyle).ask()
+        password = text("Enter myapp Meeting Password:", style=minimalStyle).ask()
 
     # ? Creating a loop for all the names provided
     for name in allNames:
@@ -77,7 +77,7 @@ def idPass(id=None, password=None):
         driver = webdriver.Chrome(options=chromeOptions)
         # ? Opening the website
         driver.get(
-            f"https://zoom.us/wc/{id}/join?from=join&_x_zm_rtaid=ws81SA1uSGuB2O6_Sekbbg.1690523013218.d0e8a870b0195ee064d41de484bdd657&_x_zm_rhtaid=508"
+            f"https://myapp.us/wc/{id}/join?from=join&_x_zm_rtaid=ws81SA1uSGuB2O6_Sekbbg.1690523013218.d0e8a870b0195ee064d41de484bdd657&_x_zm_rhtaid=508"
         )
         sleep(0.5)
         driver.switch_to.frame(driver.find_element(By.TAG_NAME,"iframe"))
@@ -107,10 +107,10 @@ def idPass(id=None, password=None):
 
 
 # * Function if user selected link method
-def link(link="https://learn.zoom.us/j/94950913565?pwd=LzhoOVdybFBKVWVwOU9za3Ywd01SQT09#success"):
+def link(link="https://learn.myapp.us/j/94950913565?pwd=LzhoOVdybFBKVWVwOU9za3Ywd01SQT09#success"):
     # ? If link is not provided
     if link == None:
-        link = text("Enter Zoom Meeting Link:", style=minimalStyle).ask() + "#success"
+        link = text("Enter myapp Meeting Link:", style=minimalStyle).ask() + "#success"
 
     # ? Creating a loop for all the names provided
     for name in allNames:
@@ -174,11 +174,11 @@ if __name__ == "__main__":
     setSelenium()
     system("clear" if OSNAME == 'posix' else "cls")
     Align.center(
-        StatBar(2, desc="[cyan]Loading Zoom Bomber"), vertical="middle"
+        StatBar(2, desc="[cyan]Loading myapp Bomber"), vertical="middle"
     )
     system("clear" if OSNAME == 'posix' else "cls")
     console.print(
-        Panel.fit("[bold italic #77DDD4]Zoom Bomber", padding=(0, 22))
+        Panel.fit("[bold italic #77DDD4]myapp Bomber", padding=(0, 22))
     )
     minimalStyle = Style(
         [
